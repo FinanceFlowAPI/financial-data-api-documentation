@@ -96,14 +96,14 @@ Notes:
 
 ### 3. Historical Stock Index Data
 - **Endpoint**: `/index-history`
-- **Description**: Retrieves daily or monthly closing values of an index over a period (max 60 days per request), newest first, with the change against the previous record.
+- **Description**: Retrieves daily or monthly closing values of an index over a period (max 60 days of daily or 60 months of monthly data per request), newest first, with the change against the previous record.
 
 #### Request Parameters
 - `api_key` (string, required): Your unique API key.
 - `benchmark` (string, required): Index code from `/index-catalog` (e.g., `us500`, `de40`, `bist_100`).
 - `interval` (string, optional): `1d` (daily, default) or `1m` (monthly). `day` and `month` are also accepted.
 - `date_from` (string, optional): Start date (`YYYY-MM-DD`), inclusive.
-- `date_to` (string, optional): End date (`YYYY-MM-DD`), inclusive. Pass both dates or neither; the range must not exceed 60 days. Without dates, the last month is returned.
+- `date_to` (string, optional): End date (`YYYY-MM-DD`), inclusive. Pass both dates or neither; the range must not exceed 60 days for `1d` or 60 months for `1m`. Without dates, the last month (`1d`) or the last year (`1m`) is returned.
 
 #### Request Example
 ```
@@ -136,7 +136,7 @@ Notes:
 - Future dates are rejected; passing only one of `date_from`/`date_to` returns `400`.
 
 ## Errors
-- `400`: missing or conflicting parameters, invalid `interval`, invalid date format, date range over 60 days, future dates, or dates outside your plan's history period.
+- `400`: missing or conflicting parameters, invalid `interval`, invalid date format, date range over 60 days (`1d`) or 60 months (`1m`), future dates, or dates outside your plan's history period.
 - `403`: invalid or expired API key, or the endpoint is not included in your plan.
 - `404`: unknown `benchmark` or `country`, or no data for the requested period.
 - `429`: per-minute rate limit exceeded.

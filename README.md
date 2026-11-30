@@ -68,7 +68,7 @@ This repository includes detailed documentation for each endpoint category in th
 - [Commodity API](docs/commodity-api.md): Real-time and historical data for 102 commodities (e.g., gold, coal).
 - [Government Bonds API](docs/government-bonds-api.md): Real-time and historical bond yields for 54 countries (`/bonds-spot`, `/bonds-history`).
 - [Currency API](docs/currency-api.md): Real-time exchange rates for 628 currency pairs (`/currency-spot`, `/currency-catalog`).
-- [Stock Index API](docs/index-api.md): Real-time data for 86 stock index benchmarks (`/index-spot`, `/index-catalog`).
+- [Stock Index API](docs/index-api.md): Real-time and historical data for 84 stock index benchmarks (`/index-spot`, `/index-history`, `/index-catalog`).
 - [Stock Tickers API](docs/tickers-api.md): Real-time prices and catalog for 511,000+ tickers (`/ticker-spot`, `/tickers-catalog`).
 - [Stock Ticker Candles API](docs/ticker-candles-api.md): Historical daily OHLC candles for stock tickers (`/ticker-candles`).
 - [World Economic Indicators API](docs/indicators-api.md): 663 economic indicators across 131 countries (`/world-indicators`).
